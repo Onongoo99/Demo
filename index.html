@@ -310,11 +310,27 @@
   .likert-opt input:checked + .likert-btn { background: var(--primary); color: white; border-color: var(--primary); }
 
   /* BIG FIVE */
-  .big5-row { display: flex; align-items: center; gap: 0.5rem; }
-  .big5-end-label { font-size: 0.72rem; color: var(--gray-400); width: 80px; flex-shrink: 0; }
-  .big5-end-label.right { text-align: left; }
-  .big5-end-label.left { text-align: right; }
-  .big5-options { display: flex; gap: 0.3rem; flex: 1; justify-content: center; }
+  .big5-likert-row { display: flex; gap: 0.4rem; }
+  .big5-likert-opt { flex: 1; }
+  .big5-likert-opt input { display: none; }
+  .big5-likert-btn {
+    width: 100%;
+    padding: 0.45rem 0.2rem;
+    border-radius: 7px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--gray-50);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    color: var(--gray-700);
+    display: block;
+  }
+  .big5-likert-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .big5-likert-opt input:checked + .big5-likert-btn { background: var(--primary); color: white; border-color: var(--primary); }
+  .big5-likert-num { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.4; }
+  .big5-likert-lbl { display: block; font-size: 0.68rem; font-weight: 400; line-height: 1.3; }
+
+
   .big5-opt { }
   .big5-opt input { display: none; }
   .big5-btn {
@@ -1157,6 +1173,9 @@
     .q-text { font-size: 0.85rem; }
     .likert-row { gap: 0.25rem; }
     .likert-btn { padding: 0.4rem 0.1rem; font-size: 0.68rem; }
+    .big5-likert-row { gap: 0.25rem; }
+    .big5-likert-lbl { display: none; }
+    .big5-likert-num { font-size: 0.75rem; }
     .big5-row { flex-wrap: wrap; gap: 0.3rem; }
     .big5-end-label { display: none; }
     .big5-btn { width: 32px; height: 32px; font-size: 0.75rem; }
@@ -1442,7 +1461,7 @@
         <span class="progress-label-text">Зан төлөвийн асуулт — Big Five &nbsp;·&nbsp; 1/4</span>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
-      <div class="alert alert-warning">1 = Огт тохирохгүй &nbsp;&nbsp; 3 = Дунд &nbsp;&nbsp; 5 = Бүрэн тохирно</div>
+      <div class="alert alert-warning">1 = Огт санал нийлэхгүй &nbsp;&nbsp; 3 = Дунд зэрэг &nbsp;&nbsp; 5 = Бүрэн санал нийлнэ</div>
       <div id="zan-questions"></div>
       <button class="btn-primary" style="margin:1.75rem auto 0;" onclick="switchTab('ersdel')">
         Дараагийн хэсэг
@@ -1455,7 +1474,7 @@
         <span class="progress-label-text">Эрсдэлийн ойлголт — Ликерт 5 &nbsp;·&nbsp; 2/4</span>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:50%"></div></div>
-      <div class="alert alert-warning">1 = Огт зөвшөөрөхгүй &nbsp;&nbsp; 3 = Тодорхойгүй &nbsp;&nbsp; 5 = Бүрэн зөвшөөрнө</div>
+      <div class="alert alert-warning">1 = Огт санал нийлэхгүй &nbsp;&nbsp; 3 = Дунд зэрэг &nbsp;&nbsp; 5 = Бүрэн санал нийлнэ</div>
       <div id="ersdel-questions"></div>
       <button class="btn-primary" style="margin:1.75rem auto 0;" onclick="switchTab('dijital')">
         Дараагийн хэсэг
@@ -1468,7 +1487,7 @@
         <span class="progress-label-text">Дижитал ойлголт — Ликерт 5 &nbsp;·&nbsp; 3/4</span>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
-      <div class="alert alert-warning">1 = Огт зөвшөөрөхгүй &nbsp;&nbsp; 3 = Тодорхойгүй &nbsp;&nbsp; 5 = Бүрэн зөвшөөрнө</div>
+      <div class="alert alert-warning">1 = Огт санал нийлэхгүй &nbsp;&nbsp; 3 = Дунд зэрэг &nbsp;&nbsp; 5 = Бүрэн санал нийлнэ</div>
       <div id="dijital-questions"></div>
       <button class="btn-primary" style="margin:1.75rem auto 0;" onclick="switchTab('dadal')">
         Дараагийн хэсэг
@@ -1481,7 +1500,7 @@
         <span class="progress-label-text">Кибер хэрэглээний дадал — Ликерт 5 &nbsp;·&nbsp; 4/4</span>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-      <div class="alert alert-warning">1 = Огт зөвшөөрөхгүй &nbsp;&nbsp; 3 = Тодорхойгүй &nbsp;&nbsp; 5 = Бүрэн зөвшөөрнө</div>
+      <div class="alert alert-warning">1 = Огт санал нийлэхгүй &nbsp;&nbsp; 3 = Дунд зэрэг &nbsp;&nbsp; 5 = Бүрэн санал нийлнэ</div>
       <div id="dadal-questions"></div>
       <button class="btn-primary" style="margin:1.75rem auto 0;background:#057a55;" onclick="submitSoriol()">
         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1827,23 +1846,33 @@ function traitName(t) {
 }
 
 function renderZanQuestions() {
+  const zanLabels = [
+    'Огт санал\nнийлэхгүй',
+    'Санал\nнийлэхгүй',
+    'Дунд\nзэрэг',
+    'Санал\nнийлнэ',
+    'Бүрэн санал\nнийлнэ'
+  ];
   const c = document.getElementById('zan-questions');
   c.innerHTML = zanQuestions.map((q,i) => `
     <div class="q-card">
       <div class="q-meta">Асуулт ${i+1} &nbsp;·&nbsp; ${traitName(q.trait)}${q.reverse ? ' &nbsp;·&nbsp; урвуу' : ''}</div>
       <div class="q-text">${q.text}</div>
-      <div class="big5-row">
-        <span class="big5-end-label left">Огт тохирохгүй</span>
-        <div class="big5-options">
-          ${[1,2,3,4,5].map(v=>`<label class="big5-opt"><input type="radio" name="${q.id}" value="${v}"><div class="big5-btn">${v}</div></label>`).join('')}
-        </div>
-        <span class="big5-end-label right">Бүрэн тохирно</span>
+      <div class="big5-likert-row">
+        ${zanLabels.map((lbl, vi) => `
+          <label class="big5-likert-opt">
+            <input type="radio" name="${q.id}" value="${vi+1}">
+            <div class="big5-likert-btn">
+              <span class="big5-likert-num">${vi+1}</span>
+              <span class="big5-likert-lbl">${lbl.replace('\n','<br>')}</span>
+            </div>
+          </label>`).join('')}
       </div>
     </div>`).join('');
 }
 
 function renderLikertQuestions(cid, questions) {
-  const labels = ['Огт зөвшөөрөхгүй','Зөвшөөрөхгүй','Тодорхойгүй','Зөвшөөрнө','Бүрэн зөвшөөрнө'];
+  const labels = ['Огт санал нийлэхгүй','Санал нийлэхгүй','Дунд зэрэг','Санал нийлнэ','Бүрэн санал нийлнэ'];
   const c = document.getElementById(cid);
   c.innerHTML = questions.map((q,i)=>`
     <div class="q-card">
@@ -2655,4 +2684,3 @@ init();
 </script>
 </body>
 </html>
-
