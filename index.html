@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demo</title>
+<title>CyberGuard MN</title>
 <style>
   :root {
     --primary: #1a56db;
@@ -634,222 +634,6 @@
 
 
 
-  /* ===== URL MANAGER ===== */
-  .url-manager-panel {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-
-  .url-manager-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-    cursor: pointer;
-    transition: background 0.15s;
-    user-select: none;
-  }
-
-  .url-manager-header:hover { background: var(--gray-50); }
-
-  .url-manager-icon {
-    width: 34px; height: 34px;
-    background: var(--primary-light);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .url-manager-icon svg { width: 16px; height: 16px; stroke: var(--primary); }
-  .url-manager-title { font-size: 0.9rem; font-weight: 700; color: var(--gray-900); }
-  .url-manager-sub { font-size: 0.75rem; color: var(--gray-500); margin-top: 0.1rem; }
-
-  .url-manager-toggle {
-    width: 28px; height: 28px;
-    border-radius: 6px;
-    background: var(--gray-100);
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.25s;
-    flex-shrink: 0;
-  }
-
-  .url-manager-toggle svg { width: 14px; height: 14px; stroke: var(--gray-500); }
-  .url-manager-toggle.open { transform: rotate(180deg); }
-
-  .url-manager-body {
-    border-top: 1px solid var(--gray-200);
-    padding: 1.25rem;
-    display: none;
-  }
-
-  .url-manager-body.open { display: block; }
-
-  /* ADD FORM */
-  .url-add-form {
-    background: var(--gray-50);
-    border: 1px solid var(--gray-200);
-    border-radius: 10px;
-    padding: 1.1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .url-form-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gray-500);
-    margin-bottom: 0.9rem;
-  }
-
-  .url-form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .url-field { display: flex; flex-direction: column; gap: 0.3rem; }
-  .url-field:first-child { grid-column: 1 / -1; }
-
-  .url-field-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--gray-700);
-  }
-
-  .required { color: #ef4444; }
-
-  .url-input {
-    border: 1.5px solid var(--gray-200);
-    border-radius: 7px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.83rem;
-    color: var(--gray-900);
-    background: var(--white);
-    outline: none;
-    transition: border-color 0.15s;
-    font-family: inherit;
-    width: 100%;
-  }
-
-  .url-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,86,219,0.08); }
-  .url-field-hint { font-size: 0.72rem; color: var(--gray-400); }
-
-  /* PREVIEW */
-  .url-preview {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: 8px;
-    padding: 0.75rem;
-    margin-top: 0.6rem;
-  }
-
-  .url-preview-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400); margin-bottom: 0.5rem; }
-  .url-preview-inner { display: flex; gap: 0.75rem; align-items: flex-start; }
-
-  /* ADD BTN */
-  .url-add-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 0.55rem 1.1rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: background 0.15s;
-    flex-shrink: 0;
-  }
-
-  .url-add-btn svg { width: 14px; height: 14px; }
-  .url-add-btn:hover { background: var(--primary-dark); }
-
-  .url-error {
-    font-size: 0.8rem;
-    color: #dc2626;
-    font-weight: 500;
-  }
-
-  /* EXISTING LIST */
-  .url-existing-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gray-500);
-    margin-bottom: 0.75rem;
-  }
-
-  .url-list-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--gray-200);
-    border-radius: 9px;
-    margin-bottom: 0.5rem;
-    background: var(--white);
-    transition: box-shadow 0.15s;
-  }
-
-  .url-list-item:hover { box-shadow: var(--shadow); }
-
-  .url-list-thumb {
-    width: 64px;
-    height: 36px;
-    border-radius: 5px;
-    object-fit: cover;
-    flex-shrink: 0;
-    background: var(--gray-200);
-  }
-
-  .url-list-info { flex: 1; min-width: 0; }
-  .url-list-title { font-size: 0.82rem; font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .url-list-meta { font-size: 0.72rem; color: var(--gray-400); margin-top: 0.1rem; }
-
-  .url-list-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
-
-  .url-action-btn {
-    width: 30px; height: 30px;
-    border-radius: 7px;
-    border: 1px solid var(--gray-200);
-    background: var(--gray-50);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-    color: var(--gray-500);
-  }
-
-  .url-action-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .url-action-btn:hover { background: var(--white); box-shadow: var(--shadow); }
-  .url-action-btn.delete:hover { border-color: #ef4444; color: #ef4444; }
-  .url-action-btn.up:hover { border-color: var(--primary); color: var(--primary); }
-  .url-action-btn.down:hover { border-color: var(--primary); color: var(--primary); }
-
-  /* EMPTY STATE */
-  .yt-empty {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 3rem;
-    color: var(--gray-400);
-    text-align: center;
-  }
-
-  .yt-empty svg { width: 48px; height: 48px; }
-  .yt-empty p { font-size: 0.88rem; }
-
-
   /* ===== LESSON MODAL / OVERLAY ===== */
   .lesson-overlay {
     display: none;
@@ -1229,7 +1013,7 @@
     <div class="nav-logo-icon">
       <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     </div>
-    Demo
+    CyberGuard MN
   </div>
   <div class="nav-links">
     <div class="nav-link active" onclick="goPage('home')">
@@ -1587,74 +1371,6 @@
 <!-- ZUROMJ PAGE -->
 <div id="page-zuromj" class="page">
 
-  <!-- URL MANAGER PANEL -->
-  <div class="url-manager-panel" id="url-manager">
-    <div class="url-manager-header" onclick="toggleUrlManager()">
-      <div style="display:flex;align-items:center;gap:0.6rem;">
-        <div class="url-manager-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <div>
-          <div class="url-manager-title">Бичлэгний URL удирдах</div>
-          <div class="url-manager-sub">YouTube видео нэмэх, засах, устгах</div>
-        </div>
-      </div>
-      <div class="url-manager-toggle" id="url-manager-chevron">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-    </div>
-
-    <div class="url-manager-body" id="url-manager-body">
-      <!-- ADD FORM -->
-      <div class="url-add-form">
-        <div class="url-form-title">Шинэ бичлэг нэмэх</div>
-        <div class="url-form-grid">
-          <div class="url-field">
-            <label class="url-field-label">YouTube URL <span class="required">*</span></label>
-            <input type="text" id="input-url" class="url-input" placeholder="https://www.youtube.com/watch?v=..." oninput="previewUrl()">
-            <div class="url-field-hint">watch?v=, youtu.be/ хоёуланг дэмждэг</div>
-          </div>
-          <div class="url-field">
-            <label class="url-field-label">Гарчиг <span class="required">*</span></label>
-            <input type="text" id="input-title" class="url-input" placeholder="Бичлэгийн нэр...">
-          </div>
-          <div class="url-field">
-            <label class="url-field-label">Суваг (channel)</label>
-            <input type="text" id="input-channel" class="url-input" placeholder="Сувгийн нэр...">
-          </div>
-          <div class="url-field">
-            <label class="url-field-label">Үргэлжлэх хугацаа</label>
-            <input type="text" id="input-duration" class="url-input" placeholder="12:34">
-          </div>
-        </div>
-
-        <!-- PREVIEW -->
-        <div class="url-preview" id="url-preview" style="display:none;">
-          <div class="url-preview-label">Preview</div>
-          <div class="url-preview-inner">
-            <img id="preview-thumb" src="" alt="" style="width:120px;height:68px;border-radius:6px;object-fit:cover;flex-shrink:0;">
-            <div>
-              <div id="preview-title" style="font-size:0.85rem;font-weight:600;color:var(--gray-900);margin-bottom:0.2rem;"></div>
-              <div id="preview-channel" style="font-size:0.75rem;color:var(--gray-500);"></div>
-              <div id="preview-vid" style="font-size:0.7rem;color:var(--gray-400);margin-top:0.15rem;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:center;margin-top:0.75rem;">
-          <button class="url-add-btn" onclick="addYtLink()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Нэмэх
-          </button>
-          <div class="url-error" id="url-error" style="display:none;"></div>
-        </div>
-      </div>
-
-      <!-- EXISTING LIST -->
-      <div class="url-existing-title">Одоогийн бичлэгүүд (<span id="yt-count">0</span>)</div>
-      <div id="url-list"></div>
-    </div>
-  </div>
 
   <!-- VIDEO GRID -->
   <div class="section-header" style="margin-top:1.5rem;">
@@ -1837,7 +1553,6 @@ function init() {
   renderLikertQuestions('dadal-questions', dadalQuestions);
   renderTrainingCards(null);
   renderYtLinks();
-  renderUrlList();
   renderAdvice();
 }
 
@@ -1846,26 +1561,17 @@ function traitName(t) {
 }
 
 function renderZanQuestions() {
-  const zanLabels = [
-    'Огт санал\nнийлэхгүй',
-    'Санал\nнийлэхгүй',
-    'Дунд\nзэрэг',
-    'Санал\nнийлнэ',
-    'Бүрэн санал\nнийлнэ'
-  ];
+  const labels = ['Огт санал нийлэхгүй','Санал нийлэхгүй','Дунд зэрэг','Санал нийлнэ','Бүрэн санал нийлнэ'];
   const c = document.getElementById('zan-questions');
   c.innerHTML = zanQuestions.map((q,i) => `
     <div class="q-card">
       <div class="q-meta">Асуулт ${i+1} &nbsp;·&nbsp; ${traitName(q.trait)}${q.reverse ? ' &nbsp;·&nbsp; урвуу' : ''}</div>
       <div class="q-text">${q.text}</div>
-      <div class="big5-likert-row">
-        ${zanLabels.map((lbl, vi) => `
-          <label class="big5-likert-opt">
+      <div class="likert-row">
+        ${labels.map((lbl,vi)=>`
+          <label class="likert-opt">
             <input type="radio" name="${q.id}" value="${vi+1}">
-            <div class="big5-likert-btn">
-              <span class="big5-likert-num">${vi+1}</span>
-              <span class="big5-likert-lbl">${lbl.replace('\n','<br>')}</span>
-            </div>
+            <div class="likert-btn">${vi+1}<br><span style="font-size:0.68rem;font-weight:400;">${lbl}</span></div>
           </label>`).join('')}
       </div>
     </div>`).join('');
@@ -2087,112 +1793,6 @@ function goToTraining() {
   document.getElementById('training-alert').classList.remove('hidden');
   renderTrainingCards({ ersdel:userScores.ersdelLevel, dijital:userScores.dijitalLevel, dadal:userScores.dadalLevel });
   goPage('surgalt');
-}
-
-// ===== URL MANAGER FUNCTIONS =====
-function extractVideoId(url) {
-  url = (url || '').trim();
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/)([A-Za-z0-9_-]{11})/,
-    /^([A-Za-z0-9_-]{11})$/
-  ];
-  for (const p of patterns) { const m = url.match(p); if (m) return m[1]; }
-  return null;
-}
-
-function previewUrl() {
-  const url = document.getElementById('input-url').value;
-  const vid = extractVideoId(url);
-  const preview = document.getElementById('url-preview');
-  if (vid) {
-    document.getElementById('preview-thumb').src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
-    document.getElementById('preview-title').textContent = document.getElementById('input-title').value || '(гарчиг байхгүй)';
-    document.getElementById('preview-channel').textContent = document.getElementById('input-channel').value || '';
-    document.getElementById('preview-vid').textContent = 'Video ID: ' + vid;
-    preview.style.display = 'block';
-  } else {
-    preview.style.display = 'none';
-  }
-}
-
-function addYtLink() {
-  const url = document.getElementById('input-url').value.trim();
-  const title = document.getElementById('input-title').value.trim();
-  const channel = document.getElementById('input-channel').value.trim();
-  const duration = document.getElementById('input-duration').value.trim();
-  const errEl = document.getElementById('url-error');
-  errEl.style.display = 'none';
-  if (!url) { showUrlError('URL оруулна уу'); return; }
-  const vid = extractVideoId(url);
-  if (!vid) { showUrlError('YouTube URL буруу. watch?v=... эсвэл youtu.be/... байх ёстой'); return; }
-  if (!title) { showUrlError('Гарчиг оруулна уу'); return; }
-  const colors = ['#1e3a5f','#2d1b69','#1a3a2a','#3b1f00','#1f1a3a','#3a1a1a','#0e2a3a','#1a2a3a'];
-  ytLinks.push({ title, channel: channel || 'YouTube', duration: duration || '', videoId: vid, bg: colors[ytLinks.length % colors.length] });
-  document.getElementById('input-url').value = '';
-  document.getElementById('input-title').value = '';
-  document.getElementById('input-channel').value = '';
-  document.getElementById('input-duration').value = '';
-  document.getElementById('url-preview').style.display = 'none';
-  renderYtLinks();
-  renderUrlList();
-}
-
-function showUrlError(msg) {
-  const el = document.getElementById('url-error');
-  el.textContent = msg;
-  el.style.display = 'block';
-  setTimeout(() => el.style.display = 'none', 4000);
-}
-
-function deleteYtLink(idx) {
-  ytLinks.splice(idx, 1);
-  renderYtLinks();
-  renderUrlList();
-}
-
-function moveYtLink(idx, dir) {
-  const to = idx + dir;
-  if (to < 0 || to >= ytLinks.length) return;
-  [ytLinks[idx], ytLinks[to]] = [ytLinks[to], ytLinks[idx]];
-  renderYtLinks();
-  renderUrlList();
-}
-
-function toggleUrlManager() {
-  document.getElementById('url-manager-body').classList.toggle('open');
-  document.getElementById('url-manager-chevron').classList.toggle('open');
-}
-
-function renderUrlList() {
-  const c = document.getElementById('url-list');
-  const countEl = document.getElementById('yt-count');
-  const badgeEl = document.getElementById('yt-badge');
-  if (countEl) countEl.textContent = ytLinks.length;
-  if (badgeEl) badgeEl.textContent = ytLinks.length + ' видео';
-  if (!c) return;
-  if (!ytLinks.length) {
-    c.innerHTML = '<p style="font-size:0.82rem;color:var(--gray-400);padding:0.25rem 0;">Одоогоор бичлэг байхгүй байна.</p>';
-    return;
-  }
-  c.innerHTML = ytLinks.map((yt, i) => `
-    <div class="url-list-item">
-      <img class="url-list-thumb" src="https://img.youtube.com/vi/${yt.videoId}/mqdefault.jpg" alt="" onerror="this.style.background='var(--gray-200)'">
-      <div class="url-list-info">
-        <div class="url-list-title">${yt.title}</div>
-        <div class="url-list-meta">${yt.channel}${yt.duration ? ' · ' + yt.duration : ''} &nbsp;·&nbsp; ID: ${yt.videoId}</div>
-      </div>
-      <div class="url-list-actions">
-        <button class="url-action-btn up" onclick="moveYtLink(${i},-1)" title="Дээш">
-          <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
-        </button>
-        <button class="url-action-btn down" onclick="moveYtLink(${i},1)" title="Доош">
-          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <button class="url-action-btn delete" onclick="deleteYtLink(${i})" title="Устгах">
-          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-        </button>
-      </div>
-    </div>`).join('');
 }
 
 // ===== YOUTUBE PREVIEWS =====
